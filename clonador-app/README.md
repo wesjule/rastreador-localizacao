@@ -5,7 +5,7 @@ nele uma segunda cópia de apps já instalados, com conta e dados separados.
 
 ## Como instalar
 
-1. No celular, baixe: https://github.com/wesjule/rastreador-localizacao/releases/download/clonador/clonador.apk
+1. No celular, baixe: https://github.com/wesjule/rastreador-localizacao/raw/ccr-ddc6c6b5-o76w9b/clonador-app/apk/clonador.apk
 2. Abra o arquivo e permita "instalar apps desconhecidos" quando o Android pedir.
 
 ## Como usar
