@@ -1,0 +1,51 @@
+name: Build APK Clonador
+
+on:
+  push:
+    paths:
+      - 'clonador-app/**'
+      - '.github/workflows/build-clonador.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # publicar o Release com o APK
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compilar APK
+        run: |
+          cd clonador-app
+          gradle assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../clonador.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clonador-apk
+          path: clonador.apk
+          retention-days: 30
+
+      # Link fixo de download:
+      #   https://github.com/wesjule/rastreador-localizacao/releases/download/clonador/clonador.apk
+      - name: Publicar Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: clonador
+          name: Clonador de Apps (APK)
+          body: "Baixe o clonador.apk e instale no celular (Android 9 ou mais novo)."
+          files: clonador.apk
+          make_latest: false
